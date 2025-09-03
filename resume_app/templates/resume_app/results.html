@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Analysis Results</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            background-color: #f4f4f9;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .container {
+            background-color: #fff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            max-width: 800px;
+            width: 100%;
+            text-align: left;
+        }
+        h1, h2, h3 {
+            color: #1a237e;
+            margin-bottom: 10px;
+        }
+        h2 {
+            border-bottom: 2px solid #3f51b5;
+            padding-bottom: 5px;
+            margin-top: 30px;
+        }
+        .match-score {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #4caf50;
+            margin: 20px 0;
+            text-align: center;
+        }
+        .score-bar {
+            background-color: #e0e0e0;
+            border-radius: 50px;
+            height: 20px;
+            margin: 10px 0;
+            overflow: hidden;
+        }
+        .score-fill {
+            height: 100%;
+            background-color: #4caf50;
+            transition: width 1s ease-in-out;
+            border-radius: 50px;
+        }
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        li {
+            padding: 8px 0;
+            border-bottom: 1px dashed #eee;
+        }
+        .matched {
+            color: #4caf50;
+        }
+        .missing {
+            color: #f44336;
+        }
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #3f51b5;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: background-color 0.3s;
+        }
+        a:hover {
+            background-color: #303f9f;
+        }
+        .extracted-text {
+            background-color: #f9f9f9;
+            border: 1px solid #ddd;
+            padding: 15px;
+            border-radius: 8px;
+            max-height: 300px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Analysis for "{{ analysis.resume.name }}"</h1>
+        <h2>Overall Match Score</h2>
+        <div class="match-score">{{ analysis_data.match_score|floatformat:2 }}%</div>
+        <div class="score-bar">
+            <div class="score-fill" style="width: {{ analysis_data.match_score|floatformat:2 }}%;" ></div>
+        </div>
+
+        <h2>Skill Analysis</h2>
+        <h3>Matched Skills:</h3>
+        <ul>
+            {% for skill in analysis_data.matched_skills %}
+                <li class="matched">✓ {{ skill }}</li>
+            {% endfor %}
+            {% if not analysis_data.matched_skills %}
+                <li>No matching skills found from the keyword list.</li>
+            {% endif %}
+        </ul>
+        
+        <h3>Missing Skills (from Job Description):</h3>
+        <ul>
+            {% for skill in analysis_data.missing_skills %}
+                <li class="missing">✗ {{ skill }}</li>
+            {% endfor %}
+            {% if not analysis_data.missing_skills %}
+                <li>All required skills found!</li>
+            {% endif %}
+        </ul>
+        
+        <h2>Extracted Resume Text</h2>
+        <div class="extracted-text">
+            <pre>{{ analysis_data.extracted_resume_text }}</pre>
+        </div>
+        
+        <a href="{% url 'home' %}">Analyze another resume</a>
+    </div>
+</body>
+</html>
